@@ -86,11 +86,11 @@ let zoom=1,frame,rows,hits=[],available=new Set();
 const halo=document.createElement('canvas');halo.width=halo.height=720;halo.className='halo';halo.setAttribute('aria-hidden','true');const wrap=document.createElement('div');wrap.className='sphere';el.before(wrap);wrap.append(el,halo);const light=halo.getContext('2d');light.scale(2,2);light.strokeStyle='#ffdb95';light.lineWidth=1.15;light.lineJoin='round';
 
 const flags=new Map(), palette={r:'#d52436',w:'#fff',b:'#174a96',g:'#00945a',y:'#ffce22',k:'#121212',o:'#ff922a',c:'#55b4e6'};
-const bands='|gwr rbw wbr wrw wrw ry cwg ryr wrb rw owg |bwr |gwr wrbbwr bwb rbo rwr ryyyr |rbr wgr rwrwr wr gyr |kyr |rwr kry rrg cwc gyg crg by rw |krg brb'.split(' ');
+const bands='|gwr rbw wbr wrw wrw ry cwg ryr wrb rw owg |bwr |gwr rwbbwr bwb rbo rwr ryyyr |rbr wgr rwrwr wr gyr |kyr |rwr kry rrg cwc gyg crg by rw |krg brb gwk'.split(' ');
 nations.forEach(([key,name,emoji],i)=>{
  if(!open.has(key))return;
  const code=Array.from(emoji,v=>String.fromCharCode(v.codePointAt(0)-127462+97)).join('');
- const img=new Image();flags.set(key,[img,bands[i]]);
+ const img=new Image();flags.set(key,[img,bands[i]||'w']);
  img.onload=()=>{if(el.isConnected)refresh()};
  img.referrerPolicy='no-referrer';if(key!=='italian')img.src='https://flagcdn.com/w320/'+code+'.png';
 });
